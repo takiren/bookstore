@@ -29,7 +29,10 @@ func main() {
 	}
 	defer pool.Close()
 
-	bookRepo := repository.NewBookRepository(pool)
+	bookRepo := repository.NewRetryableBookRepository(
+		repository.NewBookRepository(pool),
+		cfg.Retry,
+	)
 	listBooksUC := usecase.NewListBooksUseCase(bookRepo)
 	bookHandler := handler.NewBookHandler(listBooksUC)
 
