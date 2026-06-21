@@ -4,10 +4,12 @@ on:
   push:
     paths:
       - "api/**"
+      - "pkg/**"
       - ".github/workflows/api-ci.yml"
   pull_request:
     paths:
       - "api/**"
+      - "pkg/**"
       - ".github/workflows/api-ci.yml"
 
 jobs:
@@ -95,7 +97,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - name: Build container image
-        run: docker build -t bookstore-api:${{ github.sha }} api/
+        run: docker build -f api/Dockerfile -t bookstore-api:${{ github.sha }} .
 
   integration-test:
     name: Integration tests
