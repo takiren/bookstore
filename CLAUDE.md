@@ -46,6 +46,27 @@ go vet ./...            # 静的解析
 
 oapi-codegen でコード生成する場合は `api/openapi/` に仕様書を置き、生成コードは `api/gen/` に出力する想定。sqlc の生成コードは `api/db/` に置く想定。
 
+## 開発ワークフロー
+
+実装タスクは `/implement-loop` スキルを使って進める。
+
+```
+/implement-loop <タスクの説明>
+```
+
+**役割分担：**
+- **Claude（あなた）**: 設計判断・インターフェース設計・コードレビュー・PR 作成
+- **agy（antigravity CLI）**: 実際のコード実装
+
+**流れ：**
+1. Claude がタスクを PR 単位に分解
+2. Claude が設計し、agy 向けの詳細プロンプトを作成
+3. `agy -p "..." --dangerously-skip-permissions --add-dir .` で実装
+4. Claude がレビュー（`git diff` + テスト）
+5. レビュー通過後に PR 作成 → 次のユニットへ
+
+タスクが完了するまで自動で繰り返す。設計の判断が必要な場面でのみ一時停止して確認する。
+
 ## ドキュメント規約
 
 - 図（ER図・フロー図・シーケンス図など）は **Mermaid** で記述する
